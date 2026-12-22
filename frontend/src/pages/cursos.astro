@@ -1,0 +1,12 @@
+﻿---
+import Modulo from "../components/ModuloAcademico.astro";
+const campos=[
+{nombre:"nombre",etiqueta:"Grado",requerido:true},
+{nombre:"nivel",etiqueta:"Nivel educativo",valor:"Educación General Básica Superior",requerido:true},
+{nombre:"paralelo",etiqueta:"Paralelo",requerido:true},
+{nombre:"periodo",etiqueta:"Período lectivo",valor:"2026-2027",requerido:true},
+{nombre:"activo",etiqueta:"Curso activo",tipo:"booleano",valor:true}
+];
+const columnas=[{nombre:"id",label:"ID"},{nombre:"nombre",label:"GRADO"},{nombre:"paralelo",label:"PARALELO"},{nombre:"nivel",label:"NIVEL"},{nombre:"periodo",label:"PERÍODO"},{nombre:"activo",label:"ACTIVO"}];
+---
+<Modulo titulo="Cursos" descripcion="Organiza los grados, niveles y paralelos del período lectivo." endpoint="cursos/" {campos} {columnas}/>

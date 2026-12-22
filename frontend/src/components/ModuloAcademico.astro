@@ -1,0 +1,318 @@
+﻿---
+const { titulo, descripcion, endpoint, campos, columnas } = Astro.props;
+const config = { titulo, descripcion, endpoint, campos, columnas };
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{titulo} | Bernabé Smart</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142943;--blue:#2463a5;--teal:#13a89e;--ink:#1b2b40;--muted:#718096;--line:#e8edf3;--bg:#f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+a{text-decoration:none;color:inherit}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#0e2037;color:white;padding:24px 16px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 9px 25px;border-bottom:1px solid #ffffff19}
+.brand-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#25b8ae,#167e9d);display:grid;place-items:center;font:800 20px Manrope}
+.brand strong{font:800 15px Manrope;letter-spacing:.4px}
+.brand small{display:block;color:#a9bacd;font-size:9px;letter-spacing:1px;margin-top:4px}
+.nav-label{font-size:10px;color:#8296ad;letter-spacing:1.3px;font-weight:800;padding:23px 10px 9px}
+nav{display:grid;gap:5px}
+nav a{padding:10px 11px;border-radius:8px;color:#bdcada;font-size:12px}
+nav a:hover,nav a.active{background:#ffffff15;color:white}
+nav a.active{box-shadow:inset 3px 0 #25b8ae}
+.sidebar-foot{margin-top:auto;padding:15px 10px 2px;border-top:1px solid #ffffff19;color:#9aacc0;font-size:10px;line-height:1.7}
+.sidebar-foot strong{display:block;color:white;font-size:12px}
+.main{margin-left:245px;min-height:100vh}
+.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb strong{color:var(--ink)}
+.period{background:#f3f8fb;border:1px solid #e0eaf1;padding:8px 12px;border-radius:25px;font-size:10px;font-weight:800;color:#41617d}
+.content{max-width:1450px;margin:auto;padding:30px 34px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}
+.heading h1{font:800 25px Manrope;margin:0 0 7px}
+.heading p{font-size:12px;color:var(--muted);margin:0}
+.btn{border:0;border-radius:8px;padding:11px 16px;font-size:11px;font-weight:800;cursor:pointer}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:#174f89}
+.btn-light{background:#edf3f8;color:#36536d}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 8px 28px #1a304c09}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.search{width:min(340px,100%);border:1px solid #dfe6ee;border-radius:8px;padding:11px 13px;font:12px "DM Sans";outline:none}
+.search:focus,input:focus,select:focus,textarea:focus{border-color:#5a9bc0!important;box-shadow:0 0 0 3px #2463a51a}
+.count{font-size:11px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;background:#f7f9fc;color:#718096;font-size:10px;letter-spacing:.4px;padding:13px 12px;font-weight:800}
+td{padding:13px 12px;border-bottom:1px solid #edf1f5;font-size:11px;color:#43546a}
+tbody tr:hover{background:#fafcfe}
+.actions{display:flex;gap:7px}
+.action{border:0;border-radius:6px;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer}
+.edit{background:#eaf2fc;color:#28629c}.delete{background:#fff0ef;color:#bf514b}
+.empty{text-align:center;padding:35px;color:#8795a5;font-size:12px}
+.empty strong{display:block;color:#536477;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:#0b1d33a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal.open{display:flex}
+.dialog{width:min(680px,100%);max-height:90vh;overflow:auto;background:white;border-radius:15px;padding:23px;box-shadow:0 20px 70px #0003}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dialog-head h2{font:800 18px Manrope;margin:0}
+.close{border:0;background:#f0f3f7;border-radius:8px;width:32px;height:32px;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:#52647a}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ee;border-radius:8px;padding:10px;font:12px "DM Sans";outline:none;background:white}
+.field textarea{min-height:75px;resize:vertical}
+.check-field{display:flex;align-items:center;gap:9px;font-size:12px;padding:10px 0}
+.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.message{font-size:11px;color:#bd514b;margin:12px 0 0;min-height:16px}
+.toast{position:fixed;right:20px;bottom:20px;background:#142943;color:white;padding:13px 17px;border-radius:9px;font-size:12px;display:none;z-index:30}
+@media(max-width:850px){.sidebar{width:205px}.main{margin-left:205px}.content{padding:24px 19px}}
+@media(max-width:650px){.sidebar{display:none}.main{margin:0}.topbar{padding:0 15px;height:60px}.content{padding:20px 13px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:22px}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">B</div><div><strong>BERNABÉ SMART</strong><small>GESTIÓN ACADÉMICA</small></div></div>
+ <div class="nav-label">PRINCIPAL</div>
+ <nav>
+  <a href="/">⌂ &nbsp; Panel principal</a>
+  <a href="/estudiantes">♙ &nbsp; Estudiantes</a>
+  <a href="/docentes">♧ &nbsp; Docentes</a>
+  <a href="/representantes">♧ &nbsp; Representantes</a>
+  <a href="/cursos">▦ &nbsp; Cursos</a>
+  <a href="/asignaturas">▤ &nbsp; Asignaturas</a>
+ </nav>
+ <div class="nav-label">GESTIÓN ACADÉMICA</div>
+ <nav>
+  <a href="/calificaciones">✎ &nbsp; Calificaciones</a>
+  <a href="/asistencia">◷ &nbsp; Asistencia</a>
+  <a href="/horarios">▦ &nbsp; Horarios</a>
+  <a href="/estadisticas">▥ &nbsp; Estadísticas</a>
+  <a href="/reportes">▧ &nbsp; Reportes</a>
+  <a href="/calendario">▣ &nbsp; Calendario</a>
+ </nav>
+ <div class="nav-label">SISTEMA</div>
+ <nav><a href="/inteligencia">✧ &nbsp; Inteligencia académica</a><a href="/configuracion">⚙ &nbsp; Configuración</a></nav>
+ <div class="sidebar-foot"><strong>Bernabé Smart</strong>Sistema de Gestión Académica<br>Período 2026–2027</div>
+</aside>
+
+<main class="main">
+ <header class="topbar"><div class="breadcrumb">Administración / <strong>{titulo}</strong></div><div class="period">PERÍODO 2026–2027</div></header>
+ <div class="content">
+  <div class="heading">
+   <div><h1>{titulo}</h1><p>{descripcion}</p></div>
+   <button class="btn btn-primary" id="nuevo">＋ Nuevo registro</button>
+  </div>
+  <section class="panel">
+   <div class="toolbar">
+    <input class="search" id="buscar" type="search" placeholder="Buscar en los registros...">
+    <span class="count" id="contador">Cargando registros...</span>
+   </div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr>{columnas.map(c => <th>{c.label}</th>)}<th>ACCIONES</th></tr></thead>
+     <tbody id="filas"><tr><td colspan={columnas.length + 1} class="empty">Cargando información...</td></tr></tbody>
+    </table>
+   </div>
+  </section>
+ </div>
+</main>
+
+<div class="modal" id="modal">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="form-titulo">Nuevo registro</h2><button class="close" id="cerrar">✕</button></div>
+  <form id="formulario">
+   <div class="form-grid" id="form-campos"></div>
+   <div class="message" id="mensaje"></div>
+   <div class="form-actions"><button type="button" class="btn btn-light" id="cancelar">Cancelar</button><button type="submit" class="btn btn-primary" id="guardar">Guardar registro</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script define:vars={{ config }}>
+const API = "http://127.0.0.1:8000/api/";
+const filas = document.getElementById("filas");
+const modal = document.getElementById("modal");
+const formulario = document.getElementById("formulario");
+const formCampos = document.getElementById("form-campos");
+const mensaje = document.getElementById("mensaje");
+const buscar = document.getElementById("buscar");
+let registros = [];
+let editando = null;
+let opciones = {};
+
+function escapar(v) {
+ return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+function lista(data) { return Array.isArray(data) ? data : (data?.results || []); }
+async function peticion(url, opcionesPeticion={}) {
+ const token = sessionStorage.getItem("bernabe_token");
+
+ if (!token) {
+  window.location.replace("/login");
+  throw new Error("No hay una sesión activa.");
+ }
+
+ const headers = {
+  "Content-Type":"application/json",
+  "Accept":"application/json",
+  "Authorization":"Token " + token,
+  ...(opcionesPeticion.headers || {})
+ };
+
+ const r = await fetch(url, {
+  ...opcionesPeticion,
+  headers
+ });
+
+ if (r.status === 401) {
+  sessionStorage.removeItem("bernabe_token");
+  sessionStorage.removeItem("bernabe_usuario");
+  window.location.replace("/login");
+  throw new Error("Tu sesión ha caducado.");
+ }
+
+ if (!r.ok) {
+  let detalle = "Error del servidor";
+  try {
+   const d = await r.json();
+   detalle = JSON.stringify(d);
+  } catch {}
+  throw new Error(detalle);
+ }
+
+ if (r.status === 204) return null;
+ return r.json();
+}
+function etiqueta(item) {
+ return [item.nombre, item.paralelo].filter(Boolean).join(" ") || [item.nombres,item.apellidos].filter(Boolean).join(" ") || item.titulo || item.id;
+}
+async function cargarOpciones() {
+ for (const campo of config.campos) {
+  if (campo.tipo === "relacion") {
+   try { opciones[campo.nombre] = lista(await peticion(API + campo.endpoint)); }
+   catch { opciones[campo.nombre] = []; }
+  }
+ }
+}
+function valorCelda(item, campo) {
+ let valor = item[campo];
+ if (valor && typeof valor === "object") valor = etiqueta(valor);
+ if (valor === null || valor === undefined || valor === "") return "—";
+ if (typeof valor === "boolean") return valor ? "Sí" : "No";
+ return String(valor);
+}
+function renderizar() {
+ const termino = buscar.value.trim().toLowerCase();
+ const visibles = registros.filter(r => config.columnas.some(c => valorCelda(r,c.nombre).toLowerCase().includes(termino)));
+ document.getElementById("contador").textContent = `${visibles.length} registro(s)`;
+ if (!visibles.length) {
+  filas.innerHTML = `<tr><td colspan="${config.columnas.length+1}" class="empty"><strong>No se encontraron registros</strong>${termino ? "Prueba con otra búsqueda." : "Puedes comenzar agregando un nuevo registro."}</td></tr>`;
+  return;
+ }
+ filas.innerHTML = visibles.map(r => `<tr>
+  ${config.columnas.map(c => `<td>${escapar(valorCelda(r,c.nombre))}</td>`).join("")}
+  <td><div class="actions"><button class="action edit" data-editar="${r.id}">Editar</button><button class="action delete" data-eliminar="${r.id}">Eliminar</button></div></td>
+ </tr>`).join("");
+}
+async function cargar() {
+ filas.innerHTML = `<tr><td colspan="${config.columnas.length+1}" class="empty">Consultando el servidor...</td></tr>`;
+ try {
+  registros = lista(await peticion(API + config.endpoint));
+  renderizar();
+ } catch(e) {
+  filas.innerHTML = `<tr><td colspan="${config.columnas.length+1}" class="empty"><strong>No se pudo conectar con la API</strong>${escapar(e.message)}. Comprueba que Django esté encendido.</td></tr>`;
+  document.getElementById("contador").textContent = "Sin conexión";
+ }
+}
+function crearCampos(registro={}) {
+ formCampos.innerHTML = config.campos.map(c => {
+  const valor = registro[c.nombre] ?? c.valor ?? "";
+  const full = c.ancho === "completo" ? "full" : "";
+  if (c.tipo === "booleano") return `<div class="field ${full}"><label>${escapar(c.etiqueta)}</label><label class="check-field"><input type="checkbox" name="${c.nombre}" ${valor === true ? "checked" : ""}> Activado</label></div>`;
+  if (c.tipo === "relacion") {
+   const items = opciones[c.nombre] || [];
+   return `<div class="field ${full}"><label>${escapar(c.etiqueta)}</label><select name="${c.nombre}" ${c.requerido ? "required" : ""}><option value="">Seleccionar...</option>${items.map(i => `<option value="${i.id}" ${String(valor)===String(i.id)?"selected":""}>${escapar(etiqueta(i))}</option>`).join("")}</select></div>`;
+  }
+  if (c.tipo === "opciones") return `<div class="field ${full}"><label>${escapar(c.etiqueta)}</label><select name="${c.nombre}" ${c.requerido ? "required" : ""}><option value="">Seleccionar...</option>${c.opciones.map(o => `<option value="${o.valor}" ${String(valor)===String(o.valor)?"selected":""}>${escapar(o.texto)}</option>`).join("")}</select></div>`;
+  if (c.tipo === "area") return `<div class="field ${full}"><label>${escapar(c.etiqueta)}</label><textarea name="${c.nombre}" ${c.requerido?"required":""}>${escapar(valor)}</textarea></div>`;
+  return `<div class="field ${full}"><label>${escapar(c.etiqueta)}</label><input name="${c.nombre}" type="${c.tipo || "text"}" value="${escapar(valor)}" ${c.requerido?"required":""} ${c.min !== undefined ? `min="${c.min}"` : ""} ${c.max !== undefined ? `max="${c.max}"` : ""} ${c.paso ? `step="${c.paso}"` : ""}></div>`;
+ }).join("");
+}
+function abrir(registro=null) {
+ editando = registro?.id ?? null;
+ document.getElementById("form-titulo").textContent = editando ? "Editar registro" : "Nuevo registro";
+ document.getElementById("guardar").textContent = editando ? "Guardar cambios" : "Guardar registro";
+ mensaje.textContent = "";
+ crearCampos(registro || {});
+ modal.classList.add("open");
+}
+function cerrar() { modal.classList.remove("open"); formulario.reset(); editando=null; }
+document.getElementById("nuevo").addEventListener("click", () => abrir());
+document.getElementById("cerrar").addEventListener("click", cerrar);
+document.getElementById("cancelar").addEventListener("click", cerrar);
+modal.addEventListener("click", e => { if(e.target === modal) cerrar(); });
+buscar.addEventListener("input", renderizar);
+
+filas.addEventListener("click", async e => {
+ const btnEditar = e.target.closest("[data-editar]");
+ const btnEliminar = e.target.closest("[data-eliminar]");
+ if(btnEditar) {
+  const registro = registros.find(r => String(r.id) === btnEditar.dataset.editar);
+  if(registro) abrir(registro);
+ }
+ if(btnEliminar) {
+  const id = btnEliminar.dataset.eliminar;
+  if(!confirm("¿Estás seguro de que deseas eliminar este registro?")) return;
+  try {
+   await peticion(API + config.endpoint + id + "/", {method:"DELETE"});
+   await cargar();
+   mostrarToast("Registro eliminado correctamente.");
+  } catch(err) { alert("No se pudo eliminar: " + err.message); }
+ }
+});
+
+formulario.addEventListener("submit", async e => {
+ e.preventDefault();
+ mensaje.textContent = "";
+ const datos = {};
+ for(const c of config.campos) {
+  const input = formulario.elements[c.nombre];
+  if(!input) continue;
+  let valor = c.tipo === "booleano" ? input.checked : input.value.trim();
+  if(c.tipo === "numero" || c.tipo === "relacion") valor = valor === "" ? null : Number(valor);
+  if(valor === "" && !c.requerido) continue;
+  if(valor !== null) datos[c.nombre] = valor;
+ }
+ const boton = document.getElementById("guardar");
+ boton.disabled = true;
+ boton.textContent = "Guardando...";
+ try {
+  const url = API + config.endpoint + (editando ? editando + "/" : "");
+  await peticion(url, {method:editando ? "PATCH" : "POST", body:JSON.stringify(datos)});
+  cerrar();
+  await cargar();
+  mostrarToast(editando ? "Cambios guardados correctamente." : "Registro creado correctamente.");
+ } catch(err) {
+  mensaje.textContent = err.message;
+ } finally {
+  boton.disabled = false;
+  boton.textContent = editando ? "Guardar cambios" : "Guardar registro";
+ }
+});
+function mostrarToast(texto) {
+ const t = document.getElementById("toast");
+ t.textContent = texto;
+ t.style.display = "block";
+ setTimeout(() => t.style.display="none", 2800);
+}
+(async () => { await cargarOpciones(); await cargar(); })();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,10 @@
+﻿---
+import Modulo from "../components/ModuloAcademico.astro";
+const campos=[
+{nombre:"nombre",etiqueta:"Nombre de la asignatura",requerido:true},
+{nombre:"descripcion",etiqueta:"Descripción",tipo:"area",ancho:"completo"},
+{nombre:"activa",etiqueta:"Asignatura activa",tipo:"booleano",valor:true}
+];
+const columnas=[{nombre:"id",label:"ID"},{nombre:"nombre",label:"ASIGNATURA"},{nombre:"descripcion",label:"DESCRIPCIÓN"},{nombre:"activa",label:"ACTIVA"}];
+---
+<Modulo titulo="Asignaturas" descripcion="Administra las materias y áreas de aprendizaje de la institución." endpoint="asignaturas/" {campos} {columnas}/>

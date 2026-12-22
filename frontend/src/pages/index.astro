@@ -1,0 +1,621 @@
+﻿---
+const periodo = "2026–2027";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10233f" />
+  <title>Panel de Administración | Bernabé Smart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #142943;
+      --navy-deep: #0e2037;
+      --blue: #2463a5;
+      --teal: #13a89e;
+      --ink: #1b2b40;
+      --muted: #718096;
+      --line: #e8edf3;
+      --bg: #f4f7fb;
+      --white: #fff;
+      --shadow: 0 8px 28px rgba(26, 48, 76, .055);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .layout { min-height: 100vh; }
+    .sidebar {
+      width: 252px;
+      background: var(--navy-deep);
+      color: #fff;
+      position: fixed;
+      inset: 0 auto 0 0;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 17px;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 9px 27px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg,#25b8ae,#167e9d);
+      font-family: Manrope,sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      box-shadow: 0 6px 18px rgba(19,168,158,.22);
+    }
+    .brand-name { font: 800 16px Manrope,sans-serif; letter-spacing: .5px; }
+    .brand-sub { font-size: 10px; color: #a9bacd; margin-top: 3px; letter-spacing: 1.1px; }
+    .nav-label {
+      color: #8296ad;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      padding: 25px 12px 10px;
+      text-transform: uppercase;
+    }
+    .nav { display: grid; gap: 5px; }
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 9px;
+      color: #bdcada;
+      font-size: 13px;
+      transition: .2s;
+    }
+    .nav a:hover, .nav a.active {
+      background: rgba(255,255,255,.10);
+      color: #fff;
+    }
+    .nav a.active { box-shadow: inset 3px 0 #25b8ae; }
+    .nav-icon { width: 19px; text-align: center; font-size: 16px; }
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 15px 12px 3px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: #9aacc0;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    .sidebar-bottom strong { color: #fff; display: block; font-size: 12px; }
+
+    .main { margin-left: 252px; min-height: 100vh; }
+    .topbar {
+      height: 72px;
+      padding: 0 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .breadcrumb { color: var(--muted); font-size: 12px; }
+    .breadcrumb strong { color: var(--ink); font-weight: 700; }
+    .top-right { display: flex; align-items: center; gap: 17px; }
+    .period-pill {
+      border: 1px solid #dce8f1;
+      background: #f6fafc;
+      color: #41617d;
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .admin {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-left: 1px solid var(--line);
+      padding-left: 17px;
+    }
+    .avatar {
+      width: 35px; height: 35px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: #fff; background: var(--navy);
+      font-weight: 800; font-size: 12px;
+    }
+    .admin-name { font-size: 12px; font-weight: 700; }
+    .admin-role { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .content { max-width: 1450px; margin: auto; padding: 32px 38px 45px; }
+    .welcome {
+      background: linear-gradient(112deg,#142943 0%,#1d466c 62%,#167e89 100%);
+      border-radius: 17px;
+      padding: 31px 34px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(20,41,67,.13);
+    }
+    .welcome:after {
+      content: "B";
+      position: absolute;
+      right: 55px; top: -65px;
+      font: 800 240px Manrope,sans-serif;
+      color: rgba(255,255,255,.055);
+      pointer-events: none;
+    }
+    .welcome-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: #b9e9e4; font-size: 10px; font-weight: 800;
+      letter-spacing: 1.6px; text-transform: uppercase;
+    }
+    .welcome-tag:before {
+      content: ""; width: 7px; height: 7px;
+      border-radius: 50%; background: #4de0c6;
+    }
+    h1 {
+      font: 800 clamp(23px,3vw,31px) Manrope,sans-serif;
+      margin: 13px 0 8px; letter-spacing: -.8px;
+    }
+    .welcome p { color: #d5e1ec; font-size: 13px; margin: 0; max-width: 570px; line-height: 1.7; }
+    .welcome-bottom {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 15px; margin-top: 23px; position: relative; z-index: 1;
+    }
+    .welcome-period { font-size: 11px; color: #c2d6e5; }
+    .welcome-period strong { display: block; font-size: 15px; color: white; margin-top: 4px; }
+    .welcome-button {
+      border: 1px solid rgba(255,255,255,.32);
+      background: rgba(255,255,255,.10);
+      color: white; padding: 10px 15px; border-radius: 8px;
+      font-size: 11px; font-weight: 700;
+    }
+
+    .section-head {
+      display: flex; justify-content: space-between; align-items: end;
+      margin: 29px 0 15px; gap: 12px;
+    }
+    .section-head h2 { font: 800 16px Manrope,sans-serif; margin: 0; }
+    .section-head p { color: var(--muted); font-size: 11px; margin: 5px 0 0; }
+    .section-link { color: var(--blue); font-size: 11px; font-weight: 700; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px;
+    }
+    .stat-card {
+      background: white; border: 1px solid var(--line);
+      border-radius: 13px; padding: 18px;
+      box-shadow: var(--shadow); min-width: 0;
+    }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; }
+    .stat-label { color: #718096; font-size: 11px; font-weight: 600; }
+    .stat-icon {
+      width: 35px; height: 35px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 16px;
+    }
+    .ic-blue { background: #eaf2fc; color: #3473b8; }
+    .ic-teal { background: #e5f7f4; color: #15978d; }
+    .ic-purple { background: #f1edfb; color: #8066bb; }
+    .ic-orange { background: #fff3e8; color: #d58a43; }
+    .stat-number { font: 800 28px Manrope,sans-serif; margin-top: 13px; letter-spacing: -.8px; }
+    .stat-foot { color: #9aa7b6; font-size: 10px; margin-top: 4px; }
+
+    .middle-grid {
+      display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,1fr);
+      gap: 17px; margin-top: 27px;
+    }
+    .panel {
+      background: white; border: 1px solid var(--line);
+      border-radius: 13px; padding: 20px; box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .panel-title { font: 800 14px Manrope,sans-serif; margin: 0; }
+    .panel-subtitle { font-size: 10px; color: var(--muted); margin-top: 5px; }
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 10px; margin-top: 17px;
+    }
+    .quick-link {
+      border: 1px solid #e8edf3; border-radius: 10px;
+      padding: 14px 12px; transition: .2s; display: block;
+      background: #fff;
+    }
+    .quick-link:hover { border-color: #9bcacb; background: #f8fcfc; transform: translateY(-2px); }
+    .quick-icon {
+      width: 33px; height: 33px; display: grid; place-items: center;
+      border-radius: 9px; background: #edf5fa; color: #276b9b; font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .quick-link strong { display: block; font-size: 11px; }
+    .quick-link span:last-child { display: block; font-size: 10px; color: #8795a5; margin-top: 5px; }
+
+    .status-list { margin-top: 14px; }
+    .status-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid #eef1f5; gap: 12px;
+    }
+    .status-row:last-child { border: 0; }
+    .status-name { font-size: 11px; font-weight: 700; }
+    .status-detail { font-size: 10px; color: #8996a5; margin-top: 4px; }
+    .status-state { font-size: 10px; color: #168a71; font-weight: 800; white-space: nowrap; }
+    .status-state:before {
+      content: ""; display: inline-block; width: 6px; height: 6px;
+      background: #21b58e; border-radius: 50%; margin-right: 6px; vertical-align: 1px;
+    }
+    .status-state.wait { color: #b47b32; }
+    .status-state.wait:before { background: #e4a64e; }
+
+    .courses-panel { margin-top: 18px; }
+    .course-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; margin-top: 17px; }
+    .course-item {
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid #e9eef3; padding: 13px; border-radius: 10px;
+    }
+    .course-symbol {
+      width: 38px; height: 38px; flex: 0 0 38px;
+      border-radius: 10px; display: grid; place-items: center;
+      background: #edf5fa; color: #2b6b9b; font-size: 14px; font-weight: 800;
+    }
+    .course-name { font-size: 11px; font-weight: 800; }
+    .course-meta { font-size: 10px; color: #8b98a8; margin-top: 4px; }
+    .empty {
+      grid-column: 1/-1; padding: 25px; text-align: center;
+      color: #8b98a8; font-size: 11px; background: #fafbfd;
+      border: 1px dashed #dce4ec; border-radius: 10px;
+    }
+    .empty strong { display: block; color: #536477; margin-bottom: 5px; }
+    .footer {
+      text-align: center; color: #9aa6b4; font-size: 10px;
+      padding: 27px 0 0;
+    }
+    .mobile-menu { display: none; }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 20;
+      padding: 12px 16px; background: #142943; color: #fff;
+      border-radius: 9px; font-size: 12px; box-shadow: var(--shadow);
+      display: none;
+    }
+
+    @media(max-width:1100px) {
+      .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .course-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:850px) {
+      .sidebar { width: 220px; }
+      .main { margin-left: 220px; }
+      .content { padding: 25px 22px 35px; }
+      .topbar { padding: 0 22px; }
+      .middle-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width:650px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .topbar { height: 62px; padding: 0 16px; }
+      .content { padding: 19px 14px 30px; }
+      .welcome { padding: 24px 21px; }
+      .welcome:after { right: 10px; font-size: 170px; }
+      .welcome-bottom { align-items: start; flex-direction: column; }
+      .top-right { gap: 8px; }
+      .period-pill { font-size: 9px; padding: 7px 9px; }
+      .admin { padding-left: 9px; }
+      .admin-name, .admin-role { display: none; }
+      .stats { gap: 9px; }
+      .stat-card { padding: 13px; }
+      .stat-number { font-size: 24px; }
+      .quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .course-list { grid-template-columns: 1fr; }
+      .section-head { align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-name">BERNABÉ SMART</div>
+          <div class="brand-sub">GESTIÓN ACADÉMICA</div>
+        </div>
+      </div>
+
+      <div class="nav-label">Principal</div>
+      <nav class="nav">
+        <a class="active" href="/" aria-current="page"><span class="nav-icon">⌂</span>Panel principal</a>
+        <a href="/estudiantes"><span class="nav-icon">♙</span>Estudiantes</a>
+        <a href="/docentes"><span class="nav-icon">♧</span>Docentes</a>
+        <a href="/representantes"><span class="nav-icon">♧</span>Representantes</a>
+        <a href="/cursos"><span class="nav-icon">▦</span>Cursos</a>
+        <a href="/asignaturas"><span class="nav-icon">▤</span>Asignaturas</a>
+      </nav>
+
+      <div class="nav-label">Gestión académica</div>
+      <nav class="nav">
+        <a href="/calificaciones"><span class="nav-icon">✎</span>Calificaciones</a>
+        <a href="/asistencia"><span class="nav-icon">◷</span>Asistencia</a>
+        <a href="/horarios"><span class="nav-icon">▦</span>Horarios</a>
+        <a href="/estadisticas"><span class="nav-icon">▥</span>Estadísticas</a>
+        <a href="/reportes"><span class="nav-icon">▧</span>Reportes</a>
+        <a href="/calendario"><span class="nav-icon">▣</span>Calendario</a>
+      </nav>
+
+      <div class="nav-label">Sistema</div>
+      <nav class="nav">
+        <a href="/inteligencia"><span class="nav-icon">✧</span>Inteligencia académica</a>
+        <a href="/configuracion"><span class="nav-icon">⚙</span>Configuración</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <strong>Bernabé Smart</strong>
+        Sistema de Gestión Académica<br />
+        Período lectivo 2026–2027
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Administración <span> / </span> <strong>Panel principal</strong></div>
+        <div class="top-right">
+          <div class="period-pill">PERÍODO 2026–2027</div>
+          <div class="admin">
+            <div class="avatar">AD</div>
+            <div>
+              <div class="admin-name">Administrador</div>
+              <div class="admin-role">Panel institucional</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="welcome">
+          <div class="welcome-tag">Panel de administración</div>
+          <h1>Bienvenido a Bernabé Smart</h1>
+          <p>La educación organizada, en un solo lugar. Administra y consulta la información académica de la institución desde una plataforma centralizada.</p>
+          <div class="welcome-bottom">
+            <div class="welcome-period">PERÍODO LECTIVO<strong>2026–2027</strong></div>
+            <div class="welcome-button">Sistema de gestión académica</div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Resumen institucional</h2>
+              <p>Indicadores generales de la información registrada en el sistema.</p>
+            </div>
+          </div>
+          <div class="stats">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Total de estudiantes</span><span class="stat-icon ic-blue">♙</span></div>
+              <div class="stat-number" id="total-estudiantes">—</div>
+              <div class="stat-foot">Registros en la plataforma</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Docentes</span><span class="stat-icon ic-teal">♧</span></div>
+              <div class="stat-number" id="total-docentes">—</div>
+              <div class="stat-foot">Personal docente registrado</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Cursos</span><span class="stat-icon ic-purple">▦</span></div>
+              <div class="stat-number" id="total-cursos">—</div>
+              <div class="stat-foot">Paralelos institucionales</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Estudiantes activos</span><span class="stat-icon ic-orange">✓</span></div>
+              <div class="stat-number" id="total-activos">—</div>
+              <div class="stat-foot">Matrículas en estado activo</div>
+            </article>
+          </div>
+        </section>
+
+        <div class="middle-grid">
+          <section class="panel">
+            <h2 class="panel-title">Accesos rápidos</h2>
+            <div class="panel-subtitle">Selecciona un módulo para acceder a su gestión.</div>
+            <div class="quick-grid">
+              <a class="quick-link" href="/estudiantes"><span class="quick-icon">♙</span><strong>Estudiantes</strong><span>Gestionar registros →</span></a>
+              <a class="quick-link" href="/docentes"><span class="quick-icon">♧</span><strong>Docentes</strong><span>Personal docente →</span></a>
+              <a class="quick-link" href="/cursos"><span class="quick-icon">▦</span><strong>Cursos</strong><span>Grados y paralelos →</span></a>
+              <a class="quick-link" href="/asignaturas"><span class="quick-icon">▤</span><strong>Asignaturas</strong><span>Áreas académicas →</span></a>
+              <a class="quick-link" href="/calificaciones"><span class="quick-icon">✎</span><strong>Calificaciones</strong><span>Registro de notas →</span></a>
+              <a class="quick-link" href="/asistencia"><span class="quick-icon">◷</span><strong>Asistencia</strong><span>Control de asistencia →</span></a>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-title">Estado de la plataforma</h2>
+            <div class="panel-subtitle">Disponibilidad de los servicios institucionales.</div>
+            <div class="status-list">
+              <div class="status-row">
+                <div><div class="status-name">API académica</div><div class="status-detail">Comunicación con el servidor</div></div>
+                <span class="status-state wait" id="estado-api">Verificando</span>
+              </div>
+              <div class="status-row">
+                <div><div class="status-name">Base de datos</div><div class="status-detail">Información institucional</div></div>
+                <span class="status-state wait" id="estado-db">Verificando</span>
+              </div>
+              <div class="status-row">
+                <div><div class="status-name">Período académico</div><div class="status-detail">Ciclo lectivo vigente</div></div>
+                <span class="status-state">2026–2027</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel courses-panel">
+          <div class="section-head" style="margin:0">
+            <div>
+              <h2 class="panel-title">Cursos de la institución</h2>
+              <div class="panel-subtitle">Grados y paralelos registrados para el período lectivo.</div>
+            </div>
+            <a class="section-link" href="/cursos">Ver cursos →</a>
+          </div>
+          <div class="course-list" id="lista-cursos">
+            <div class="empty">Consultando los cursos registrados...</div>
+          </div>
+        </section>
+
+        <footer class="footer">BERNABÉ SMART · Sistema de Gestión Académica · 2026–2027</footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = "http://127.0.0.1:8000/api/";
+
+    function obtenerLista(data) {
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.results)) return data.results;
+      return [];
+    }
+
+    async function consultar(endpoint) {
+      const token = sessionStorage.getItem("bernabe_token");
+
+      const respuesta = await fetch(API + endpoint, {
+        headers: {
+          "Accept": "application/json",
+          "Authorization": "Token " + token
+        }
+      });
+      if (!respuesta.ok) throw new Error("No se pudo consultar " + endpoint);
+      return await respuesta.json();
+    }
+
+    function ponerNumero(id, valor) {
+      document.getElementById(id).textContent = Number(valor || 0).toLocaleString("es-EC");
+    }
+
+    function mostrarEstado(id, texto, correcto) {
+      const elemento = document.getElementById(id);
+      elemento.textContent = texto;
+      elemento.classList.toggle("wait", !correcto);
+    }
+
+    function mostrarCursos(cursos) {
+      const contenedor = document.getElementById("lista-cursos");
+      if (!cursos.length) {
+        contenedor.innerHTML = '<div class="empty"><strong>No hay cursos disponibles</strong>Cuando se registren cursos aparecerán aquí.</div>';
+        return;
+      }
+
+      contenedor.innerHTML = cursos.map(curso => {
+        const nombre = curso.nombre || "Curso";
+        const paralelo = curso.paralelo ? "Paralelo " + curso.paralelo : "";
+        const periodo = curso.periodo || "2026–2027";
+        return `
+          <article class="course-item">
+            <div class="course-symbol">▦</div>
+            <div>
+              <div class="course-name">${escapar(nombre)} ${escapar(curso.paralelo || "")}</div>
+              <div class="course-meta">${escapar(periodo)} · ${escapar(paralelo)}</div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function escapar(valor) {
+      return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[caracter]);
+    }
+
+    async function cargarPanel() {
+      try {
+        const [estudiantesData, docentesData, cursosData] = await Promise.all([
+          consultar("estudiantes/"),
+          consultar("docentes/"),
+          consultar("cursos/")
+        ]);
+
+        const estudiantes = obtenerLista(estudiantesData);
+        const docentes = obtenerLista(docentesData);
+        const cursos = obtenerLista(cursosData);
+
+        ponerNumero("total-estudiantes", estudiantes.length);
+        ponerNumero("total-docentes", docentes.length);
+        ponerNumero("total-cursos", cursos.length);
+
+        const activos = estudiantes.filter(e => {
+          const estado = String(e.estado || "").toUpperCase();
+          return estado === "ACTIVO" || estado === "TRUE" || e.activo === true;
+        }).length;
+
+        ponerNumero("total-activos", activos);
+        mostrarCursos(cursos);
+        mostrarEstado("estado-api", "Conectada", true);
+        mostrarEstado("estado-db", "Disponible", true);
+      } catch (error) {
+        console.error("Error al cargar el panel:", error);
+        mostrarEstado("estado-api", "Sin conexión", false);
+        mostrarEstado("estado-db", "No disponible", false);
+        document.getElementById("lista-cursos").innerHTML =
+          '<div class="empty"><strong>No fue posible cargar la información</strong>Comprueba que el servidor Django esté encendido.</div>';
+        ["total-estudiantes","total-docentes","total-cursos","total-activos"].forEach(id => {
+          document.getElementById(id).textContent = "—";
+        });
+      }
+    }
+
+    async function iniciarPanel() {
+      const token = sessionStorage.getItem("bernabe_token");
+
+      if (!token) {
+        window.location.replace("/login");
+        return;
+      }
+
+      try {
+        const respuesta = await fetch(API + "auth/perfil/", {
+          headers: {
+            "Accept": "application/json",
+            "Authorization": "Token " + token
+          }
+        });
+
+        if (!respuesta.ok) {
+          throw new Error("Sesion no valida.");
+        }
+
+        const perfil = await respuesta.json();
+
+        if (perfil.rol !== "ADMINISTRADOR") {
+          sessionStorage.removeItem("bernabe_token");
+          sessionStorage.removeItem("bernabe_usuario");
+          window.location.replace("/login");
+          return;
+        }
+
+        await cargarPanel();
+
+      } catch (error) {
+        console.error("Error de autenticacion:", error);
+        sessionStorage.removeItem("bernabe_token");
+        sessionStorage.removeItem("bernabe_usuario");
+        window.location.replace("/login");
+      }
+    }
+
+    iniciarPanel();
+  </script>
+</body>
+</html>
+

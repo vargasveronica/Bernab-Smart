@@ -1,0 +1,13 @@
+﻿---
+import Modulo from "../components/ModuloAcademico.astro";
+const campos=[
+{nombre:"estudiante",etiqueta:"Estudiante",tipo:"relacion",endpoint:"estudiantes/",requerido:true},
+{nombre:"asignatura",etiqueta:"Asignatura",tipo:"relacion",endpoint:"asignaturas/",requerido:true},
+{nombre:"periodo",etiqueta:"Período lectivo",valor:"2026-2027",requerido:true},
+{nombre:"parcial",etiqueta:"Parcial",requerido:true},
+{nombre:"nota",etiqueta:"Nota sobre 10",tipo:"numero",min:0,max:10,paso:"0.01",requerido:true},
+{nombre:"observacion",etiqueta:"Observación",tipo:"area",ancho:"completo"}
+];
+const columnas=[{nombre:"id",label:"ID"},{nombre:"estudiante",label:"ESTUDIANTE"},{nombre:"asignatura",label:"ASIGNATURA"},{nombre:"periodo",label:"PERÍODO"},{nombre:"parcial",label:"PARCIAL"},{nombre:"nota",label:"NOTA"}];
+---
+<Modulo titulo="Calificaciones" descripcion="Registra y consulta el rendimiento académico de los estudiantes." endpoint="calificaciones/" {campos} {columnas}/>

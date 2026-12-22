@@ -1,0 +1,16 @@
+﻿---
+import Modulo from "../components/ModuloAcademico.astro";
+const campos = [
+{nombre:"nombres",etiqueta:"Nombres",requerido:true},
+{nombre:"apellidos",etiqueta:"Apellidos",requerido:true},
+{nombre:"cedula",etiqueta:"Cédula"},
+{nombre:"fecha_nacimiento",etiqueta:"Fecha de nacimiento",tipo:"date"},
+{nombre:"curso",etiqueta:"Curso",tipo:"relacion",endpoint:"cursos/",requerido:false},
+{nombre:"correo",etiqueta:"Correo electrónico",tipo:"email"},
+{nombre:"telefono",etiqueta:"Teléfono"},
+{nombre:"direccion",etiqueta:"Dirección",ancho:"completo"},
+{nombre:"estado",etiqueta:"Estado",tipo:"opciones",opciones:[{valor:"ACTIVO",texto:"Activo"},{valor:"INACTIVO",texto:"Inactivo"}],requerido:true}
+];
+const columnas=[{nombre:"id",label:"ID"},{nombre:"nombres",label:"NOMBRES"},{nombre:"apellidos",label:"APELLIDOS"},{nombre:"cedula",label:"CÉDULA"},{nombre:"curso_nombre",label:"CURSO"},{nombre:"estado",label:"ESTADO"}];
+---
+<Modulo titulo="Estudiantes" descripcion="Registra y administra la información de los estudiantes de la institución." endpoint="estudiantes/" {campos} {columnas}/>

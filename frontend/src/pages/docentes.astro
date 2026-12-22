@@ -1,0 +1,13 @@
+﻿---
+import Modulo from "../components/ModuloAcademico.astro";
+const campos=[
+{nombre:"nombres",etiqueta:"Nombres",requerido:true},
+{nombre:"apellidos",etiqueta:"Apellidos",requerido:true},
+{nombre:"cedula",etiqueta:"Cédula"},
+{nombre:"correo",etiqueta:"Correo electrónico",tipo:"email"},
+{nombre:"telefono",etiqueta:"Teléfono"},
+{nombre:"activo",etiqueta:"Estado del docente",tipo:"booleano",valor:true}
+];
+const columnas=[{nombre:"id",label:"ID"},{nombre:"nombres",label:"NOMBRES"},{nombre:"apellidos",label:"APELLIDOS"},{nombre:"cedula",label:"CÉDULA"},{nombre:"correo",label:"CORREO"},{nombre:"activo",label:"ACTIVO"}];
+---
+<Modulo titulo="Docentes" descripcion="Administra la información y el estado del personal docente." endpoint="docentes/" {campos} {columnas}/>

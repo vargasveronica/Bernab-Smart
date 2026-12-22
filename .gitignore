@@ -1,0 +1,70 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Django y bases de datos locales
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+*.sqlite3-journal
+media/
+staticfiles/
+
+# Variables y secretos
+.env
+.env.*
+!.env.example
+
+# Astro y Node
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Copias de seguridad y respaldos locales
+copias_seguridad/
+respaldo_login_panel_20261222_075921/
+*.bak
+*.backup
+*.old
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Respaldos en cualquier ubicación
+**/respaldo_*/
+**/respaldo-*/
+**/*_backup.py
+**/*_error_backup.py
+**/*.bak
+**/*.backup
+
+# Respaldos con fecha y extensiones especiales
+*.backup_*
+*.respaldo
+*.respaldo.*
+*.old
+*~ 
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Respaldos Python con fecha
+**/*_backup_*.py
+**/*_backup_*
+**/*.backup_*
+**/*.respaldo*
+

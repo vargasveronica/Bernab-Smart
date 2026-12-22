@@ -1,0 +1,11 @@
+﻿---
+import Modulo from "../components/ModuloAcademico.astro";
+const campos=[
+{nombre:"estudiante",etiqueta:"Estudiante",tipo:"relacion",endpoint:"estudiantes/",requerido:true},
+{nombre:"fecha",etiqueta:"Fecha",tipo:"date",requerido:true},
+{nombre:"estado",etiqueta:"Estado de asistencia",tipo:"opciones",opciones:[{valor:"PRESENTE",texto:"Presente"},{valor:"ATRASO",texto:"Atraso"},{valor:"FALTA",texto:"Falta"},{valor:"JUSTIFICADO",texto:"Justificado"}],requerido:true},
+{nombre:"observacion",etiqueta:"Observación",tipo:"area",ancho:"completo"}
+];
+const columnas=[{nombre:"id",label:"ID"},{nombre:"estudiante",label:"ESTUDIANTE"},{nombre:"fecha",label:"FECHA"},{nombre:"estado",label:"ESTADO"},{nombre:"observacion",label:"OBSERVACIÓN"}];
+---
+<Modulo titulo="Asistencia" descripcion="Controla la asistencia diaria, atrasos, faltas y justificaciones." endpoint="asistencias/" {campos} {columnas}/>

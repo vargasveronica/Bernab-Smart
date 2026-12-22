@@ -1,0 +1,13 @@
+﻿---
+import Modulo from "../components/ModuloAcademico.astro";
+const campos=[
+{nombre:"curso",etiqueta:"Curso",tipo:"relacion",endpoint:"cursos/",requerido:true},
+{nombre:"asignatura",etiqueta:"Asignatura",tipo:"relacion",endpoint:"asignaturas/",requerido:true},
+{nombre:"dia",etiqueta:"Día",tipo:"opciones",opciones:[{valor:"LUNES",texto:"Lunes"},{valor:"MARTES",texto:"Martes"},{valor:"MIERCOLES",texto:"Miércoles"},{valor:"JUEVES",texto:"Jueves"},{valor:"VIERNES",texto:"Viernes"}],requerido:true},
+{nombre:"hora_inicio",etiqueta:"Hora de inicio",tipo:"time",requerido:true},
+{nombre:"hora_fin",etiqueta:"Hora de finalización",tipo:"time",requerido:true},
+{nombre:"aula",etiqueta:"Aula"}
+];
+const columnas=[{nombre:"id",label:"ID"},{nombre:"curso",label:"CURSO"},{nombre:"asignatura",label:"ASIGNATURA"},{nombre:"dia",label:"DÍA"},{nombre:"hora_inicio",label:"INICIO"},{nombre:"hora_fin",label:"FIN"},{nombre:"aula",label:"AULA"}];
+---
+<Modulo titulo="Horarios" descripcion="Organiza las jornadas y asignaturas de cada curso." endpoint="horarios/" {campos} {columnas}/>
